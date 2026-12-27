@@ -1,3 +1,4 @@
+<img width="903" height="1305" alt="project_results" src="https://github.com/user-attachments/assets/70cbc89d-4210-429f-9fe2-9bfc7cc5a724" />
 [README (1).md](https://github.com/user-attachments/files/36891618/README.1.md)
 # e-commerce-sql-proj# E-Commerce Sales Analysis (SQL)
 
