@@ -1,49 +1,44 @@
-# E-commerce sales analysis (SQL)
+# e-commerce-sql-project
 
-MySQL analysis of a year of synthetic online store orders (January–December 2025). The queries track where revenue comes from, who buys most often, and how monthly sales move across the year. This dataset was generated for practice and does not come from a real company.
+MySQL analysis on a year of fake online store orders (2025) to see where sales come from, who keeps buying, and which months spike. Made for practice, not real company data.
 
-## Dataset
+## Tables
 
-| Table | Rows | Columns |
-| --- | ---: | --- |
-| `customers` | 200 | name, city, state, signup date |
-| `products` | 30 | name, category, price |
-| `orders` | 1,000 | customer, order date, status |
-| `order_items` | 1,611 | order, product, quantity, unit price |
-| `payments` | 912 | one row per non-cancelled order (method, amount, date) |
+- `customers` (200 rows) - name, city, state, signup date
+- `products` (30 rows) - name, category, price
+- `orders` (1,000 rows) - customer, date, status
+- `order_items` (1,611 rows) - order, product, qty, unit price
+- `payments` (912 rows) - one per non-cancelled order
 
-Relationships: `customers -> orders -> order_items <- products` and `orders -> payments`.
+`customers -> orders -> order_items <- products` and `orders -> payments`
 
-## Key findings
+## Findings
 
-Revenue counts delivered orders only.
+Only counting delivered orders for revenue.
 
-- Total revenue was ₹19,20,378 across 870 delivered orders (₹2,207.33 average order value).
-- Electronics made up 39.8% of revenue (₹7,64,292), led by Smart Watch at ₹2,72,922.
-- October (₹2,93,924) and November (₹2,83,186) brought in 30.1% of annual revenue.
-- UPI accounted for 48.6% of delivered orders (423 of 870).
-- 13.0% of orders were cancelled (88, 8.8%) or returned (42, 4.2%).
-- 170 of the 187 buyers with delivered orders (90.9%) ordered more than once.
-- 11 of the 200 customers never placed an order; 2 others placed orders that were cancelled.
+- Revenue: ₹19,20,378 across 870 delivered orders (₹2,207.33 avg)
+- Electronics brought in 39.8% of revenue (₹7,64,292), with Smart Watch on top at ₹2,72,922
+- Oct (₹2,93,924) and Nov (₹2,83,186) made up 30.1% of the year
+- UPI handled 48.6% of delivered orders (423 of 870)
+- Cancelled: 88 (8.8%), Returned: 42 (4.2%)
+- 170 of 187 delivered buyers (90.9%) ordered more than once
+- 11 customers never ordered; 2 more only had cancelled orders
 
-## Next steps
+## Ideas from the data
 
-- Increase stock on top Electronics items ahead of October.
-- Test a first-order offer for the 11 signups with no orders yet.
-- Record a reason for every cancellation and return so future queries can show why orders drop off.
+- Keep extra Electronics stock before October
+- Try a first-order discount for the 11 signups who haven't bought
+- Start saving cancel/return reasons in the table
 
 ## Files
 
-- `01_schema.sql`: drops and recreates `sales_analysis` with keys, `CHECK` constraints, and an index on order status and date.
-- `02_data.sql`: inserts the synthetic 2025 dataset.
-- `03_analysis.sql`: 12 MySQL 8.0 queries covering revenue, order status, customers, payments, monthly trends, and category leaders (joins, `LEFT JOIN`, CTEs, `CASE`, and window functions `LAG` and `RANK`).
+- `01_schema.sql` - creates `sales_analysis` with keys, checks, and an index
+- `02_data.sql` - sample 2025 data
+- `03_analysis.sql` - 12 analysis queries (joins, CTEs, CASE, LAG, RANK)
 
-## How to run
+## Running it
 
-1. Open MySQL Workbench and connect to a MySQL 8.0 server (8.0.16 or newer enforces the `CHECK` constraints).
-2. Run `01_schema.sql` to create the `sales_analysis` database and tables.
-3. Run `02_data.sql` to load the rows.
-4. Open `03_analysis.sql` and run individual queries (`Ctrl + Enter`).
+Needs MySQL 8.0+ (8.0.16+ for `CHECK` constraints). Run `01_schema.sql`, then `02_data.sql`, then run the queries in `03_analysis.sql` one by one.
 
 ## Results
 
